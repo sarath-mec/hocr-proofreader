@@ -1,30 +1,6 @@
 'use strict';
 
 var Util = {
-    onReady: function (callback) {
-        if (document.readyState != 'loading') callback();
-        else document.addEventListener('DOMContentLoaded', callback);
-    },
-
-    get: function (url, callback) {
-        var request = new XMLHttpRequest();
-        request.open('GET', url);
-        request.onload = function () {
-            if (request.status >= 200 && request.status < 400) {
-                callback(null, request.responseText);
-            } else {
-                callback(new Error('Error loading url "' + url + '": HTTP error: ' + request.status + ' ' + request.statusText));
-            }
-        };
-        request.onerror = function () {
-            callback(new Error('Error loading url "' + url + '": HTTP connection error'));
-        };
-        request.send();
-    },
-
-    handleError: function (err) {
-        alert(err.message); // TODO
-    },
 
     createElem: function (name, attributes) {
         var node = document.createElement(name);
@@ -44,7 +20,7 @@ var Util = {
 
     removeChildren: function (node) {
         while (node.hasChildNodes()) {
-            node.removeChild(node.lastChild);
+            node.removeChild(node.lastChild); Util
         }
     }
 };
@@ -93,16 +69,16 @@ function HocrProofreader(config) {
     });
 
     // Handle mouse move events on editor iframe
-    this.editorIframe.addEventListener('load', function() {
-      var hocrDoc = self.editorIframe.contentDocument;
+    this.editorIframe.addEventListener('load', function () {
+        var hocrDoc = self.editorIframe.contentDocument;
         hocrDoc.documentElement.addEventListener('mousemove', function (event) {
             self.mousePosition = { container: 'editor', x: event.clientX, y: event.clientY };
             self.onHover(event.target, true);
         });
-         hocrDoc.documentElement.addEventListener('mouseleave', function (event) {
+        hocrDoc.documentElement.addEventListener('mouseleave', function (event) {
             self.mousePosition = null;
             self.onHover(null, true);
-         });
+        });
         hocrDoc.addEventListener('scroll', function (event) {
             if (!self.mousePosition || self.mousePosition.container !== 'editor') return;
             self.onHover(hocrDoc.elementFromPoint(self.mousePosition.x, self.mousePosition.y), true);
@@ -126,7 +102,7 @@ HocrProofreader.prototype.setHocr = function (hocr, baseUrl) {
     hocrDoc.close();
     var self = this;
     // Set up the event listeners in the editor iframe
-   
+
     this.editorStylesheet = Util.createElem('link', { 'type': 'text/css', 'rel': 'stylesheet', 'href': 'css/editor.css' });
     hocrDoc.head.appendChild(this.editorStylesheet);
 
@@ -319,16 +295,16 @@ HocrProofreader.prototype.renderNodesRecursive = function (node, options, parent
                 'height': options.bbox[3] - options.bbox[1],
                 'class': className
             });
-           
+
             // Apply highlighting based on x_wconf
             if (className === 'ocrx_word' && options.x_wconf) {
                 var wconf = parseInt(options.x_wconf, 10);
                 if (wconf > 80) {
                     // No highlight
                 } else if (wconf > 65) {
-                   rectNode.classList.add('mild-orange-highlight');
+                    rectNode.classList.add('mild-orange-highlight');
                 } else {
-                  rectNode.classList.add('mild-red-highlight');
+                    rectNode.classList.add('mild-red-highlight');
                 }
             }
             parentRectsNode.appendChild(rectNode);
