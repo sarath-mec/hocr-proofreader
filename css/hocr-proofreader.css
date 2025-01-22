@@ -1,5 +1,4 @@
-.layout,
-.editor {
+.layout,.editor {
     display: block;
     margin: auto;
     background: #fff;
@@ -14,6 +13,7 @@
 }
 
 .layout .rects .ocr_carea.hover rect.ocr_carea {
+    /* TODO: show ocr_carea just with a line on the left (with some padding?) */
     stroke: #007eff;
     stroke-width: 3;
     stroke-dasharray: 50, 50;
