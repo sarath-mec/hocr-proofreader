@@ -29,14 +29,14 @@
     fill: #cce5ff;
     opacity: 0.5;
     stroke: #007eff;
-    stroke-width: 3;
+    stroke-width: 1; /* Changed stroke-width from 3 to 1 for better visibiltiy */
 }
 
 .layout .rects rect.ocrx_word.hover {
     fill: #99cfff;
     opacity: 0.5;
     stroke: #007eff;
-    stroke-width: 3;
+    stroke-width: 1; /* Changed stroke-width from 3 to 1 for better visibility */
 }
 
 .editor {

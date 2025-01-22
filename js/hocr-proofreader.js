@@ -92,6 +92,23 @@ function HocrProofreader(config) {
         self.onHover(document.elementFromPoint(self.mousePosition.x, self.mousePosition.y));
     });
 
+    // Handle mouse move events on editor iframe
+    this.editorIframe.addEventListener('load', function() {
+      var hocrDoc = self.editorIframe.contentDocument;
+        hocrDoc.documentElement.addEventListener('mousemove', function (event) {
+            self.mousePosition = { container: 'editor', x: event.clientX, y: event.clientY };
+            self.onHover(event.target, true);
+        });
+         hocrDoc.documentElement.addEventListener('mouseleave', function (event) {
+            self.mousePosition = null;
+            self.onHover(null, true);
+         });
+        hocrDoc.addEventListener('scroll', function (event) {
+            if (!self.mousePosition || self.mousePosition.container !== 'editor') return;
+            self.onHover(hocrDoc.elementFromPoint(self.mousePosition.x, self.mousePosition.y), true);
+        });
+    });
+
     // init some defaults:
     this.currentPage = null;
     this.toggleLayoutImage();
@@ -107,22 +124,9 @@ HocrProofreader.prototype.setHocr = function (hocr, baseUrl) {
     hocrDoc.open();
     hocrDoc.write(hocr);
     hocrDoc.close();
-
     var self = this;
-    var hocrRoot = hocrDoc.documentElement;
-    hocrRoot.addEventListener('mousemove', function (event) {
-        self.mousePosition = { container: 'editor', x: event.clientX, y: event.clientY };
-        self.onHover(event.target, true);
-    });
-    hocrRoot.addEventListener('mouseleave', function (event) {
-        self.mousePosition = null;
-        self.onHover(null, true);
-    });
-    hocrDoc.addEventListener('scroll', function (event) {
-        if (!self.mousePosition || self.mousePosition.container !== 'editor') return;
-        self.onHover(hocrDoc.elementFromPoint(self.mousePosition.x, self.mousePosition.y), true);
-    });
-
+    // Set up the event listeners in the editor iframe
+   
     this.editorStylesheet = Util.createElem('link', { 'type': 'text/css', 'rel': 'stylesheet', 'href': 'css/editor.css' });
     hocrDoc.head.appendChild(this.editorStylesheet);
 
