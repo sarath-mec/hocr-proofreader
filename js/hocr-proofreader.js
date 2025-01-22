@@ -319,7 +319,20 @@ HocrProofreader.prototype.renderNodesRecursive = function (node, options, parent
                 'height': options.bbox[3] - options.bbox[1],
                 'class': className
             });
+           
+            // Apply highlighting based on x_wconf
+            if (className === 'ocrx_word' && options.x_wconf) {
+                var wconf = parseInt(options.x_wconf, 10);
+                if (wconf > 80) {
+                    // No highlight
+                } else if (wconf > 65) {
+                   rectNode.classList.add('mild-orange-highlight');
+                } else {
+                  rectNode.classList.add('mild-red-highlight');
+                }
+            }
             parentRectsNode.appendChild(rectNode);
+
 
             // cross-link both nodes:
             rectNode.linkedNode = node;

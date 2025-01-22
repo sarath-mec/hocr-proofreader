@@ -39,6 +39,18 @@
     stroke-width: 1; /* Changed stroke-width from 3 to 1 for better visibility */
 }
 
+
+.layout .rects rect.ocrx_word.mild-orange-highlight {
+    fill: #ffe0b3;
+    opacity: 0.5;
+}
+
+.layout .rects rect.ocrx_word.mild-red-highlight {
+    fill: #ffcdd2;
+    opacity: 0.5;
+}
+
+
 .editor {
     width: 100%;
     height: 100%;
