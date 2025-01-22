@@ -1,14 +1,17 @@
 @font-face {
     font-family: "Liberation Serif";
 }
+
 @font-face {
     font-family: "Liberation Serif";
     font-weight: bold;
 }
+
 @font-face {
     font-family: "Liberation Serif";
     font-style: italic;
 }
+
 @font-face {
     font-family: "Liberation Serif";
     font-weight: bold;
@@ -18,14 +21,17 @@
 @font-face {
     font-family: "Courier New";
 }
+
 @font-face {
     font-family: "Courier New";
     font-weight: bold;
 }
+
 @font-face {
     font-family: "Courier New";
     font-style: italic;
 }
+
 @font-face {
     font-family: "Courier New";
     font-weight: bold;

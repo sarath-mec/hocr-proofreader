@@ -1,7 +1,7 @@
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $hocr = $_POST['hocr'];
-  
+
   // Validate and sanitize the hocr data here if needed.
 
   $filename = "output.hocr"; // Or generate a unique filename

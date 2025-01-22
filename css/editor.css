@@ -12,6 +12,7 @@ div.ocr_carea {
     padding-left: 10px;
     border-left: 3px solid transparent;
 }
+
 div.ocr_carea.hover {
     border-left: 3px solid #3399ff;
 }
@@ -19,6 +20,7 @@ div.ocr_carea.hover {
 p.ocr_par {
     border: 1px solid transparent;
 }
+
 p.ocr_par.hover {
     border: 1px dashed #3399ff;
 }

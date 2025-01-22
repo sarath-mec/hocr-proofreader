@@ -49,29 +49,28 @@ var Util = {
     }
 };
 
-
 function HocrProofreader(config) {
     this.config = config;
 
-    this.layoutSvg = Util.createSvgElem('svg', {'class': 'layout'});
+    this.layoutSvg = Util.createSvgElem('svg', { 'class': 'layout' });
 
-    this.layoutBackground = Util.createSvgElem('rect', {'class': 'background', 'x': 0, 'y': 0, 'width': '100%', 'height': '100%', 'style': 'fill: none'});
+    this.layoutBackground = Util.createSvgElem('rect', { 'class': 'background', 'x': 0, 'y': 0, 'width': '100%', 'height': '100%', 'style': 'fill: none' });
     this.layoutSvg.appendChild(this.layoutBackground);
 
-    this.layoutImage = Util.createSvgElem('image', {'x': 0, 'y': 0, 'width': '100%', 'height': '100%'});
+    this.layoutImage = Util.createSvgElem('image', { 'x': 0, 'y': 0, 'width': '100%', 'height': '100%' });
     this.layoutSvg.appendChild(this.layoutImage);
 
-    this.layoutWords = Util.createSvgElem('g', {'class': 'words'});
+    this.layoutWords = Util.createSvgElem('g', { 'class': 'words' });
     this.layoutSvg.appendChild(this.layoutWords);
 
-    this.layoutRects = Util.createSvgElem('g', {'class': 'rects'});
+    this.layoutRects = Util.createSvgElem('g', { 'class': 'rects' });
     this.layoutSvg.appendChild(this.layoutRects);
 
     this.layoutContainer = document.getElementById(config.layoutContainer);
     this.layoutContainer.appendChild(this.layoutSvg);
     this.layoutContainer.style.overflow = 'scroll';
 
-    this.editorIframe = Util.createElem('iframe', {'class': 'editor', 'frameborder': 0});
+    this.editorIframe = Util.createElem('iframe', { 'class': 'editor', 'frameborder': 0 });
 
     var editorContainer = document.getElementById(config.editorContainer);
     editorContainer.appendChild(this.editorIframe);
@@ -81,7 +80,7 @@ function HocrProofreader(config) {
     self.mousePosition = null;
 
     this.layoutSvg.addEventListener('mousemove', function (event) {
-        self.mousePosition = {container: 'layout', x: event.clientX, y: event.clientY};
+        self.mousePosition = { container: 'layout', x: event.clientX, y: event.clientY };
         self.onHover(event.target);
     });
     this.layoutSvg.addEventListener('mouseleave', function (event) {
@@ -112,7 +111,7 @@ HocrProofreader.prototype.setHocr = function (hocr, baseUrl) {
     var self = this;
     var hocrRoot = hocrDoc.documentElement;
     hocrRoot.addEventListener('mousemove', function (event) {
-        self.mousePosition = {container: 'editor', x: event.clientX, y: event.clientY};
+        self.mousePosition = { container: 'editor', x: event.clientX, y: event.clientY };
         self.onHover(event.target, true);
     });
     hocrRoot.addEventListener('mouseleave', function (event) {
@@ -124,7 +123,7 @@ HocrProofreader.prototype.setHocr = function (hocr, baseUrl) {
         self.onHover(hocrDoc.elementFromPoint(self.mousePosition.x, self.mousePosition.y), true);
     });
 
-    this.editorStylesheet = Util.createElem('link', {'type': 'text/css', 'rel': 'stylesheet', 'href': 'editor.css'});
+    this.editorStylesheet = Util.createElem('link', { 'type': 'text/css', 'rel': 'stylesheet', 'href': 'css/editor.css' });
     hocrDoc.head.appendChild(this.editorStylesheet);
 
     hocrDoc.body.contentEditable = true;
@@ -286,7 +285,7 @@ HocrProofreader.prototype.renderNodesRecursive = function (node, options, parent
 
     if (className) {
         if (className !== 'ocrx_word') {
-            var groupNode = Util.createSvgElem('g', {'class': className});
+            var groupNode = Util.createSvgElem('g', { 'class': className });
             parentRectsNode.appendChild(groupNode);
             parentRectsNode = groupNode;
         }
@@ -417,7 +416,7 @@ HocrProofreader.prototype.scrollIntoViewIfNeeded = function (node, scrollParentN
     var rect = node.getBoundingClientRect();
     // do not substract the bounding-rect of the scrollParent if it is the documentElement (e.g. the iframe),
     // otherwise scroll-position is added twice - set to 0:
-    var parentRect = scrollParentNode.parentElement ? scrollParentNode.getBoundingClientRect() : {left: 0, top: 0};
+    var parentRect = scrollParentNode.parentElement ? scrollParentNode.getBoundingClientRect() : { left: 0, top: 0 };
     var nodeRect = {
         left: rect.left - parentRect.left + scrollParentNode.scrollLeft,
         top: rect.top - parentRect.top + scrollParentNode.scrollTop,
@@ -427,16 +426,16 @@ HocrProofreader.prototype.scrollIntoViewIfNeeded = function (node, scrollParentN
 
     if (nodeRect.bottom - nodeRect.top <= scrollParentNode.clientHeight) { // ignore nodes higher than scroll area
         if (nodeRect.bottom > scrollParentNode.scrollTop + scrollParentNode.clientHeight) {
-            node.scrollIntoView({behavior: 'smooth', block: 'end'});
+            node.scrollIntoView({ behavior: 'smooth', block: 'end' });
         } else if (nodeRect.top < scrollParentNode.scrollTop) {
-            node.scrollIntoView({behavior: 'smooth', block: 'start'});
+            node.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     }
     if (nodeRect.right - nodeRect.left <= scrollParentNode.clientWidth) { // ignore nodes wider than scroll area
         if (nodeRect.right > scrollParentNode.scrollLeft + scrollParentNode.clientWidth) {
-            node.scrollIntoView({behavior: 'smooth', block: 'end'});
+            node.scrollIntoView({ behavior: 'smooth', block: 'end' });
         } else if (nodeRect.left < scrollParentNode.scrollLeft) {
-            node.scrollIntoView({behavior: 'smooth', block: 'end'});
+            node.scrollIntoView({ behavior: 'smooth', block: 'end' });
         }
     }
 };
