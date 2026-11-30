@@ -4,6 +4,8 @@ A browser-based tool for reviewing and correcting OCR output in [hOCR](http://kb
 
 It's plain JavaScript, HTML and CSS with no dependencies or build step.
 
+![hOCR Proofreader demo: linked hover between scan and text, fixing a low-confidence word, Image/Text toggle, zoom and save](docs/demo.gif)
+
 > Based on [hOCR-Proofreader](https://github.com/not-implemented/hocr-proofreader) by Mark Plomer (MIT). Extended with a save/download option, updated highlighting logic, and demo data from Tesseract and Google Document AI.
 
 ## Features
@@ -45,6 +47,8 @@ On startup, `index.html` loads `demo/demo.hocr` together with the page image it 
 │   ├── hocr-proofreader.css   # Layout-pane styling (word boxes, hover states)
 │   ├── editor.css             # Styling injected into the editor iframe
 │   └── fonts.css              # Web font declarations
+├── docs/
+│   └── demo.gif               # Animated walkthrough used in this README
 └── demo/
     ├── demo.png               # Sample receipt image
     ├── demo.pdf               # Same sample as PDF
