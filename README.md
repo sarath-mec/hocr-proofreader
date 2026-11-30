@@ -6,7 +6,7 @@ It's plain JavaScript, HTML and CSS with no dependencies or build step.
 
 ![hOCR Proofreader demo: linked hover between scan and text, fixing a low-confidence word, Image/Text toggle, zoom and save](docs/demo.gif)
 
-> Based on [hOCR-Proofreader](https://github.com/not-implemented/hocr-proofreader) by Mark Plomer (MIT). Extended with a save/download option, updated highlighting logic, and demo data from Tesseract and Google Document AI.
+> Based on [not-implemented/hocr-proofreader](https://github.com/not-implemented/hocr-proofreader) by Mark Plomer (MIT, 2017). See [Credits](#credits) for what changed.
 
 ## Features
 
@@ -80,6 +80,20 @@ Supported hOCR elements: `ocr_page`, `ocr_carea`, `ocr_par`, `ocr_line` and `ocr
 - Bounding boxes are not recalculated when words, lines or paragraphs are merged or split.
 - Multi-page hOCR is supported by the library (`setPage('first' | 'next' | 'previous' | 'last')`), but the toolbar has no page-navigation buttons yet.
 - Errors are reported with `alert()`.
+
+## Credits
+
+This project is a modified fork of **[not-implemented/hocr-proofreader](https://github.com/not-implemented/hocr-proofreader)** by Mark Plomer (MIT, January 2017). The core `HocrProofreader` class (SVG layout rendering, linked hover, zoom, page handling and title-property parsing) comes from that project. Changes in this fork:
+
+- Saving downloads the corrected file in the browser as `output.hocr`, instead of POSTing to a `save.php` backend.
+- Words are tinted by OCR confidence (`x_wconf`): orange at 66–80%, red at 65% and below.
+- Hover tracking in the text pane is wired up on iframe load. Loader helpers moved from `Util` into `main.js`.
+- Files are reorganised into `js/`, `css/`, `demo/` and `docs/`.
+- New demo data: a sample receipt with Tesseract 5.3 and Google Document AI output.
+
+### Related projects
+
+- [rescribe/proofreader](https://github.com/rescribe/proofreader) by Nick White (AGPL-3.0) is another browser-based hOCR proofreader. It is built for producing OCR ground truth and shows each line's image crop above the editable text. It is a separate code base: this project is not derived from it.
 
 ## License
 
